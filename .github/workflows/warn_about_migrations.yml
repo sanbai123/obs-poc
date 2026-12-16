@@ -28,4 +28,4 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh pr comment "$pr_number" --body-file migrations_artifacts/comment_text_migrations.txt
+          gh pr comment "$pr_number" --repo "$GITHUB_REPOSITORY" --body-file migrations_artifacts/comment_text_migrations.txt
