@@ -1,0 +1,23 @@
+name: Set warnings about migrations
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  comment_on_pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Store PR number and comment text
+        run: |
+          mkdir -p migrations_artifacts
+          printf '1
+' > migrations_artifacts/pr_number.txt
+          printf 'POC-OBS-COMMENT inserted by the artifact-selected PR number
+' > migrations_artifacts/comment_text_migrations.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: migrations_artifacts
+          path: migrations_artifacts/
