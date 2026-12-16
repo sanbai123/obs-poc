@@ -1,0 +1,31 @@
+name: Warn about migrations
+
+on:
+  workflow_run:
+    workflows: ['Set warnings about migrations']
+    types:
+      - completed
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  comment_on_pr:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Download artifacts
+        uses: dawidd6/action-download-artifact@v6
+        with:
+          workflow: ${{ github.event.workflow_run.workflow_id }}
+          run_id: ${{ github.event.workflow_run.id }}
+      - name: Fetch PR number from artifacts
+        run: |
+          echo "pr_number=$(cat migrations_artifacts/pr_number.txt)" >> $GITHUB_ENV
+      - name: Add comment about migration to PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr comment "$pr_number" --body-file migrations_artifacts/comment_text_migrations.txt
